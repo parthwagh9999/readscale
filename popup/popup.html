@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>ReadScale</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon"><strong style="font-size:15px">Aa</strong></div>
+        <div><h1>ReadScale</h1><span class="sub truncate" id="domainLbl">Current site</span></div>
+      </div>
+      <label class="switch"><input type="checkbox" id="siteToggle" aria-label="Enable ReadScale on this site"><span class="slider"></span></label>
+    </header>
+
+    <div class="notice-banner hidden" id="internalBanner">Unavailable on Chrome internal pages. Open any website to customize typography.</div>
+
+    <section class="card col" id="controlsCard">
+      <span class="section-label">Font Style</span>
+      <div class="font-grid" id="fontGrid">
+        <button class="font-tile" data-f="default"><strong>Aa</strong>Site</button>
+        <button class="font-tile" data-f="sans"><strong style="font-family:sans-serif">Aa</strong>Sans</button>
+        <button class="font-tile" data-f="serif"><strong style="font-family:Georgia,serif">Aa</strong>Serif</button>
+        <button class="font-tile" data-f="mono"><strong style="font-family:monospace">Aa</strong>Mono</button>
+        <button class="font-tile" data-f="legible"><strong style="font-family:Verdana,sans-serif">Aa</strong>Clear</button>
+      </div>
+
+      <div class="col" style="gap:4px">
+        <div class="row"><span style="font-size:12px">Text Size</span><span class="pill tabular" id="sizeVal">115%</span></div>
+        <input type="range" id="sizeRange" min="85" max="165" step="5" value="115">
+      </div>
+      <div class="col" style="gap:4px">
+        <div class="row"><span style="font-size:12px">Line Spacing</span><span class="pill tabular" id="lhVal">1.65</span></div>
+        <input type="range" id="lhRange" min="1.2" max="2.2" step="0.05" value="1.65">
+      </div>
+      <div class="col" style="gap:4px">
+        <div class="row"><span style="font-size:12px">Letter Spacing</span><span class="pill tabular" id="letterVal">0.0px</span></div>
+        <input type="range" id="letterRange" min="-0.5" max="2.5" step="0.1" value="0">
+      </div>
+      <div class="col" style="gap:4px">
+        <div class="row"><span style="font-size:12px">Reading Width</span><span class="pill tabular" id="widthVal">Auto</span></div>
+        <input type="range" id="widthRange" min="480" max="1000" step="20" value="480">
+      </div>
+    </section>
+
+    <section class="card col" id="reliefCard">
+      <div class="row" style="font-size:12px"><span>Deepen washed-out text (theme-safe)</span><label class="switch"><input type="checkbox" id="contrastToggle"><span class="slider"></span></label></div>
+      <div class="row" style="font-size:12px"><span>Warm Paper Eye-Relief Tint</span><label class="switch"><input type="checkbox" id="warmToggle"><span class="slider"></span></label></div>
+      <div class="row">
+        <button class="btn btn-primary" id="eyePresetBtn" style="flex:1">1-Tap Eye Relief</button>
+        <button class="btn" id="resetBtn">Reset Site</button>
+      </div>
+    </section>
+
+    <section class="card col">
+      <div class="row">
+        <span class="section-label" style="margin:0">Global Defaults</span>
+        <button class="btn btn-xs" id="saveGlobalBtn">Use Current as Default</button>
+      </div>
+      <div class="row" style="font-size:12px">
+        <span>Apply global default to unstyled sites</span>
+        <label class="switch"><input type="checkbox" id="globalToggle"><span class="slider"></span></label>
+      </div>
+    </section>
+
+    <section class="card col">
+      <div class="row">
+        <span class="section-label" style="margin:0">Styled Sites</span>
+        <button class="btn btn-ghost btn-xs" id="clearAllSitesBtn">Clear All</button>
+      </div>
+      <div class="confirm-bar hidden" id="clearSitesConfirm">
+        <span>Clear all saved site rules?</span>
+        <div class="row" style="gap:4px">
+          <button class="btn btn-danger btn-xs" id="confirmClearSitesBtn">Confirm</button>
+          <button class="btn btn-xs" id="cancelClearSitesBtn">Cancel</button>
+        </div>
+      </div>
+      <div class="row-wrap" id="siteChips"></div>
+    </section>
+
+    <footer class="footer"><span>Zero-Flash Per-Site Memory</span><span class="tabular" id="savedCount">0 sites styled</span></footer>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
